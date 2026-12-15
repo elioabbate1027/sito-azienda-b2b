@@ -1,11 +1,12 @@
 # Sito Azienda & Industria B2B (AI-Ready Starter)
 
-Template statico open source (HTML, CSS, JavaScript vanilla) pensato per **aziende industriali, officine meccaniche, manifattura e fornitori B2B** — pronto per essere personalizzato a mano oppure **direttamente da un'AI** (Claude, ChatGPT, Antigravity, Cursor).
+Template statico open source (HTML, CSS, JavaScript vanilla) pensato per **aziende industriali, officine meccaniche, produttori di macchinari/ricambi e fornitori B2B** — pronto per essere personalizzato a mano oppure **direttamente da un'AI** (Claude, ChatGPT, Antigravity, Cursor).
 
 - **Demo live (GitHub Pages):** https://elioabbate1027.github.io/sito-azienda-b2b/
 
 ## Caratteristiche principali
-- **Pensato per il B2B:** metriche chiave aziendali, reparti/lavorazioni con **schede tecniche modali** (materiali, tolleranze, lotti), settori serviti, certificazioni (ISO 9001, ISO 14001, CMM) e contatti ufficio preventivi (email, telefono, PEC, LinkedIn).
+- **Pensato per l'industria (su disegno o a catalogo):** metriche chiave aziendali, linee di prodotto o reparti con **schede tecniche modali** (specifiche, materiali, compatibilità, tolleranze), settori serviti, certificazioni e contatti commerciali/ufficio tecnico (email, telefono, PEC, LinkedIn).
+- **Foto reali pronte per il web:** sostituisci gli `.svg` segnaposto in [`img/`](img/) con le foto reali di prodotti, mezzi, ricambi o stabilimento ed esegui `python3 scripts/ottimizza_foto.py`.
 - **Zero dipendenze / zero tracker:** 100% file statici, font locali in [`font/`](font/), nessun cookie di profilazione.
 - **Selettore Tema demo (`tema-demo.js`):** 4 palette B2B (WCAG AA) e 3 stili tipografici con pulsante *"Copia CSS :root"* (disattivabile con `demoTema: false` in [`dati.js`](dati.js)).
 - **Pannello Accessibilità locale (`accessibilita.js`):** dimensione testo, alto contrasto, riduci animazioni, evidenzia link (disattivabile con `accessibilitaWidget: false`).
