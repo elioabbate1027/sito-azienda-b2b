@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#e6ecf5"/>
+  <g stroke="#14284b" stroke-opacity="0.14" stroke-width="1">
+    <path d="M0 100h800M0 200h800M0 300h800M0 400h800M160 0v500M320 0v500M480 0v500M640 0v500"/>
+  </g>
+  <rect x="60" y="50" width="680" height="400" rx="12" fill="none" stroke="#14284b" stroke-opacity="0.25" stroke-width="2"/>
+  <circle cx="400" cy="215" r="78" fill="none" stroke="#14284b" stroke-opacity="0.35" stroke-width="2.5"/>
+  <circle cx="400" cy="215" r="44" fill="none" stroke="#14284b" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="8 6"/>
+  <path d="M300 215h200M400 115v200" stroke="#14284b" stroke-opacity="0.25" stroke-width="1.5"/>
+  <text x="400" y="348" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="600" fill="#14284b">Trattamenti e Finiture</text>
+  <text x="400" y="384" text-anchor="middle" font-family="monospace" font-size="16" letter-spacing="2" fill="#254b82">REP-04 · IMMAGINE TECNICA DEMO</text>
+</svg>

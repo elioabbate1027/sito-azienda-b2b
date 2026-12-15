@@ -1,0 +1,29 @@
+# Sito Azienda & Industria B2B (AI-Ready Starter)
+
+Template statico open source (HTML, CSS, JavaScript vanilla) pensato per **aziende industriali, officine meccaniche, manifattura e fornitori B2B** — pronto per essere personalizzato a mano oppure **direttamente da un'AI** (Claude, ChatGPT, Antigravity, Cursor).
+
+- **Demo live (GitHub Pages):** https://elioabbate1027.github.io/sito-azienda-b2b/
+
+## Caratteristiche principali
+- **Pensato per il B2B:** metriche chiave aziendali, reparti/lavorazioni con **schede tecniche modali** (materiali, tolleranze, lotti), settori serviti, certificazioni (ISO 9001, ISO 14001, CMM) e contatti ufficio preventivi (email, telefono, PEC, LinkedIn).
+- **Zero dipendenze / zero tracker:** 100% file statici, font locali in [`font/`](font/), nessun cookie di profilazione.
+- **Selettore Tema demo (`tema-demo.js`):** 4 palette B2B (WCAG AA) e 3 stili tipografici con pulsante *"Copia CSS :root"* (disattivabile con `demoTema: false` in [`dati.js`](dati.js)).
+- **Pannello Accessibilità locale (`accessibilita.js`):** dimensione testo, alto contrasto, riduci animazioni, evidenzia link (disattivabile con `accessibilitaWidget: false`).
+- **Pronto per l'AI:** include [`PROMPT.md`](PROMPT.md) e [`CLAUDE.md`](CLAUDE.md) per personalizzare l'intero sito tramite intervista guidata.
+
+## Come usarlo con l'AI
+1. Clona il repository:
+   ```bash
+   git clone https://github.com/elioabbate1027/sito-azienda-b2b.git
+   cd sito-azienda-b2b
+   ```
+2. Apri la cartella con la tua AI preferita e chiedi:
+   > *"Leggi `PROMPT.md` e personalizza questo sito per la mia azienda."*
+
+## Anteprima locale
+```bash
+python3 -m http.server 8000
+```
+
+## Licenza
+Distribuito con licenza [MIT](LICENSE).

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Officine Meccaniche Rossi | Sito Demo Industria B2B</title>
+<meta name="description" content="Template statico open source per aziende industriali, manifatturiere e fornitori B2B: reparti produttivi, specifiche tecniche, certificazioni e richiesta preventivi.">
+<meta name="theme-color" content="#14284b">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="preload" href="font/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stile.css">
+</head>
+<body>
+
+<a class="skip" href="#azienda">Salta al contenuto</a>
+
+<header class="site-header">
+  <a class="brand" href="#top" aria-label="Officine Meccaniche Rossi, torna all'inizio">
+    <img class="brand__logo" src="img/logo-light.svg" alt="" width="40" height="40">
+    <span class="brand__text">
+      <span class="brand__kicker">Lavorazioni Meccaniche</span>
+      <span class="brand__name">Officine Meccaniche Rossi</span>
+    </span>
+  </a>
+  <nav class="site-nav" aria-label="Principale">
+    <a href="#azienda">Azienda</a>
+    <a href="#lavorazioni">Lavorazioni</a>
+    <a href="#qualita">Settori e Qualità</a>
+    <a href="#contatti">Contatti</a>
+  </nav>
+  <a class="header-cta" href="#contatti">Richiedi preventivo</a>
+  <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu" aria-label="Apri il menu">
+    <span></span><span></span>
+  </button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="#azienda">Azienda</a>
+    <a href="#lavorazioni">Lavorazioni</a>
+    <a href="#qualita">Settori e Qualità</a>
+    <a href="#contatti">Contatti</a>
+  </nav>
+  <div class="menu__foot">
+    <p>Via dell'Industria 24, 43122 Parma (PR)</p>
+    <p><a href="mailto:preventivi@esempio-industria.it">preventivi@esempio-industria.it</a> · <a href="tel:+390521000000">+39 0521 000 000</a></p>
+  </div>
+</div>
+
+<main id="top">
+  <section class="hero" id="azienda" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero__grid">
+        <div>
+          <p class="eyebrow">Subfornitura Industriale B2B</p>
+          <h1 class="hero__title" id="hero-title">Precisione meccanica per la tua filiera produttiva.</h1>
+          <p class="hero__lead">Progettazione costruttiva, lavorazioni CNC, carpenteria e assemblaggio su disegno del cliente. Un unico partner tecnico dal prototipo alla serie programmata.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#contatti">Richiedi preventivo</a>
+            <a class="btn btn--outline" href="#lavorazioni">Scopri le lavorazioni</a>
+          </div>
+        </div>
+        <aside class="hero__panel" aria-label="Punti di forza produttivi">
+          <h2>Perché sceglierci come partner</h2>
+          <ul>
+            <li>Risposta tecnica ed economica entro 48 ore</li>
+            <li>Tracciabilità completa di lotti e certificati 3.1</li>
+            <li>Gestione completa di trattamenti termici e superficiali</li>
+            <li>Consegne programmate in conto lavoro o fornitura piena</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="metrics" id="metriche"></div>
+    </div>
+  </section>
+
+  <section class="section" id="lavorazioni" aria-labelledby="lavorazioni-title">
+    <div class="wrap">
+      <p class="eyebrow">Capacità Produttiva</p>
+      <h2 class="section-title" id="lavorazioni-title">Reparti e lavorazioni</h2>
+      <p class="section-lead">Ogni reparto opera con procedure standardizzate e controllo dimensionale integrato. Apri una scheda tecnica per vedere tolleranze, materiali e lotti.</p>
+      <div class="dept-grid" id="griglia-lavorazioni"></div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="qualita" aria-labelledby="qualita-title">
+    <div class="wrap">
+      <p class="eyebrow">Affidabilità e Standard</p>
+      <h2 class="section-title" id="qualita-title">Settori serviti e certificazioni</h2>
+      <div class="quality-grid">
+        <div class="sector-grid" id="griglia-settori"></div>
+        <div class="cert-list" id="lista-certificazioni"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contatti" aria-labelledby="contatti-title">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <p class="eyebrow" style="color:var(--blush)">Ufficio Tecnico e Preventivi</p>
+          <h2 class="section-title" id="contatti-title">Invia un disegno o richiedi una quotazione</h2>
+          <p>Allega file STEP, DXF o PDF con quantità e materiali richiesti: il nostro ufficio tecnico ti risponde con fattibilità e tempi di consegna.</p>
+          <p class="contact-box__meta">Sede operativa: <a href="https://www.google.com/maps/search/?api=1&amp;query=Parma" target="_blank" rel="noopener">Via dell'Industria 24, 43122 Parma (PR)</a></p>
+        </div>
+        <div class="contact-box__actions">
+          <a class="btn btn--light" href="mailto:preventivi@esempio-industria.it?subject=Richiesta%20preventivo">Scrivici: preventivi@esempio-industria.it</a>
+          <a class="btn btn--outline" style="color:var(--cream);border-color:var(--blush)" href="tel:+390521000000">Ufficio commerciale: +39 0521 000 000</a>
+          <a class="btn btn--outline" style="color:var(--cream);border-color:var(--blush)" href="https://www.linkedin.com/" target="_blank" rel="noopener">Profilo LinkedIn aziendale</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap site-footer__grid">
+    <div class="site-footer__brand">
+      <img src="img/logo-light.svg" alt="Logo Officine Meccaniche Rossi" width="44" height="44" loading="lazy">
+      <div class="site-footer__legal">
+        <p>© Officine Meccaniche Rossi S.r.l. — Sito Demo Open Source B2B</p>
+        <p>Via dell'Industria 24, 43122 Parma (PR) · P.IVA IT00000000000 · REA PR-000000</p>
+        <p>PEC: <a href="mailto:pec@pec.esempio-industria.it">pec@pec.esempio-industria.it</a></p>
+      </div>
+    </div>
+    <p><a href="privacy.html">Privacy e cookie</a></p>
+  </div>
+</footer>
+
+<div class="dept-modal" id="dept-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="dept-modal__backdrop"></div>
+  <div class="dept-modal__dialog">
+    <div class="dept-modal__head">
+      <div>
+        <span class="dept-card__code" data-modal-code></span>
+        <h2 class="section-title" id="modal-title" data-modal-title></h2>
+      </div>
+      <button type="button" class="dept-modal__close" data-modal-close aria-label="Chiudi scheda tecnica">&times;</button>
+    </div>
+    <img class="dept-modal__img" data-modal-img alt="" width="800" height="500">
+    <p data-modal-desc></p>
+    <table class="dept-modal__specs"><tbody data-modal-specs></tbody></table>
+    <a class="btn btn--primary" href="#contatti" data-modal-cta>Richiedi preventivo per questa lavorazione</a>
+  </div>
+</div>
+
+<script src="dati.js"></script>
+<script src="tema-demo.js"></script>
+<script src="accessibilita.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
