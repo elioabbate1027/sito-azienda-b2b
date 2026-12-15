@@ -92,7 +92,7 @@
         .map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`)
         .join("");
       modal.hidden = false;
-      document.querySelectorAll("header, main, footer").forEach((el) => { el.inert = true; });
+      document.querySelectorAll("a.skip, header, main, footer").forEach((el) => { el.inert = true; });
       document.documentElement.classList.add("is-locked");
       closeBtn.focus();
     }
@@ -100,7 +100,7 @@
     function closeDept(restoreFocus = true) {
       if (modal.hidden) return;
       modal.hidden = true;
-      document.querySelectorAll("header, main, footer").forEach((el) => { el.inert = false; });
+      document.querySelectorAll("a.skip, header, main, footer").forEach((el) => { el.inert = false; });
       document.documentElement.classList.remove("is-locked");
       if (restoreFocus && lastTrigger && lastTrigger.focus) lastTrigger.focus();
     }
