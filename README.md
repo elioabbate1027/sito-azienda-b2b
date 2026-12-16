@@ -8,6 +8,7 @@ Template statico open source (HTML, CSS, JavaScript vanilla) pensato per **azien
 - **Pensato per l'industria (su disegno o a catalogo):** metriche chiave aziendali, linee di prodotto o reparti con **schede tecniche modali** (specifiche, materiali, compatibilità, tolleranze), settori serviti, certificazioni e contatti commerciali/ufficio tecnico (email, telefono, PEC, LinkedIn).
 - **Foto reali pronte per il web:** sostituisci gli `.svg` segnaposto in [`img/`](img/) con le foto reali di prodotti, mezzi, ricambi o stabilimento ed esegui `python3 scripts/ottimizza_foto.py`.
 - **Zero dipendenze / zero tracker:** 100% file statici, font locali in [`font/`](font/), nessun cookie di profilazione.
+- **Un solo posto per nome e contatti (`compila.js`):** i valori in [`dati.js`](dati.js) — nome, indirizzo, telefono, PEC, P.IVA — sono riportati in tutte le pagine da [`compila.js`](compila.js): non serve ricopiarli nell'HTML.
 - **Selettore Tema demo (`tema-demo.js`):** 4 palette B2B (WCAG AA) e 3 stili tipografici con pulsante *"Copia CSS :root"* (disattivabile con `demoTema: false` in [`dati.js`](dati.js)).
 - **Pannello Accessibilità locale (`accessibilita.js`):** dimensione testo, alto contrasto, riduci animazioni, evidenzia link (disattivabile con `accessibilitaWidget: false`).
 - **Pronto per l'AI:** include [`PROMPT.md`](PROMPT.md) e [`CLAUDE.md`](CLAUDE.md) per personalizzare l'intero sito tramite intervista guidata.
