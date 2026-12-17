@@ -9,9 +9,12 @@ Template statico open source (HTML, CSS, JavaScript vanilla) pensato per **azien
 - **Foto reali pronte per il web:** sostituisci gli `.svg` segnaposto in [`img/`](img/) con le foto reali di prodotti, mezzi, ricambi o stabilimento ed esegui `python3 scripts/ottimizza_foto.py`.
 - **Zero dipendenze / zero tracker:** 100% file statici, font locali in [`font/`](font/), nessun cookie di profilazione.
 - **Un solo posto per nome e contatti (`compila.js`):** i valori in [`dati.js`](dati.js) — nome, indirizzo, telefono, PEC, P.IVA — sono riportati in tutte le pagine da [`compila.js`](compila.js): non serve ricopiarli nell'HTML.
+- **Palette scura, stampa e condivisione:** nel pannello *Tema demo* c'è anche una palette notte con contrasti verificati; `@media print` fa uscire la pagina in bianco e nero senza menu e pannelli; il pulsante *Condividi* usa la condivisione nativa del telefono.
+- **Intervista AI aggiornata:** [`PROMPT.md`](PROMPT.md), [`CLAUDE.md`](CLAUDE.md) e [`AGENTS.md`](AGENTS.md) guidano l'assistente sulle domande da fare (dati, orari, WhatsApp, dominio di pubblicazione, immagini) e su cosa aggiornare, dati strutturati e anteprima delle condivisioni compresi. Per le immagini ti indirizza alla pagina `strumenti/anteprima.html`, che le crea con un pulsante.
+- **Orari e WhatsApp:** orari, chiusure straordinarie e scritta *Aperto ora* si gestiscono da [`dati.js`](dati.js) (`OPENING_HOURS`, `CHIUSURE`); mettendo un indirizzo in `whatsappHref` compare il pulsante WhatsApp nei contatti.
 - **Selettore Tema demo (`tema-demo.js`):** 4 palette B2B (WCAG AA) e 3 stili tipografici con pulsante *"Copia CSS :root"* (disattivabile con `demoTema: false` in [`dati.js`](dati.js)).
 - **Pannello Accessibilità locale (`accessibilita.js`):** dimensione testo, alto contrasto, riduci animazioni, evidenzia link (disattivabile con `accessibilitaWidget: false`).
-- **Pronto per l'AI:** include [`PROMPT.md`](PROMPT.md) e [`CLAUDE.md`](CLAUDE.md) per personalizzare l'intero sito tramite intervista guidata.
+- **Pronto per l'AI:** include [`PROMPT.md`](PROMPT.md), [`CLAUDE.md`](CLAUDE.md) e [`AGENTS.md`](AGENTS.md): l'assistente fa le domande (dati, orari, WhatsApp, dominio di pubblicazione, immagini) e personalizza l'intero sito tramite intervista guidata.
 
 ## Come usarlo con l'AI
 1. Clona il repository:
@@ -30,6 +33,7 @@ python3 -m http.server 8000
 ## Cosa sostituire prima di pubblicare
 - [ ] **`dati.js`**: nome, indirizzo, telefono, email, PEC, P.IVA e link social. Compaiono in tutte le pagine da soli, grazie a [`compila.js`](compila.js).
 - [ ] **`img/`**: sostituisci i segnaposto `.svg` con le foto reali di prodotti, macchinari o stabilimento (max ~1600 px) e lancia `python3 scripts/ottimizza_foto.py`.
+- [ ] **Anteprima e icone:** apri [`strumenti/anteprima.html`](strumenti/anteprima.html) nel browser (doppio clic sul file), premi *Scarica* e metti i file che ottieni al posto di `og.png` e di `img/icon-*.png`: la pagina spiega ogni passaggio. Prima di pubblicare puoi anche cancellare la cartella `strumenti/`.
 - [ ] **Link social**: in `dati.js`, campo `linkedinHref`.
 - [ ] **`<title>`, meta description, canonical e `og:url`**: in `index.html` e `privacy.html`, cerca `esempio` e `elioabbate1027.github.io`.
 - [ ] **`privacy.html`**: titolare del trattamento e riferimenti reali.

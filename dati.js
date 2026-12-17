@@ -14,6 +14,7 @@ const ATTIVITA = Object.freeze({
   indirizzo: "Via dell'Industria 24, 43122 Parma (PR)",
   telefonoDisplay: "+39 0521 000 000",
   telefonoHref: "tel:+390521000000",
+  whatsappHref: "", // metti il link wa.me (es. "https://wa.me/390521000000") per far comparire il pulsante WhatsApp nei contatti
   emailPreventivi: "preventivi@esempio-industria.it",
   pec: "pec@pec.esempio-industria.it",
   piva: "IT00000000000",
@@ -95,4 +96,21 @@ const CERTIFICAZIONI = [
   { sigla: "ISO 9001:2015", descrizione: "Gestione della qualità certificata su progettazione, produzione e collaudo." },
   { sigla: "ISO 14001", descrizione: "Gestione ambientale responsabile e recupero controllato di trucioli ed emulsioni." },
   { sigla: "Controllo CMM", descrizione: "Sala metrologica climatizzata con macchina di misura a coordinate 3D." },
+];
+
+/* Orari di apertura (indice 0 = domenica, come Date#getDay).
+   Le fasce sono in minuti dalla mezzanotte: 480 = 08:00, 1080 = 18:00. */
+const OPENING_HOURS = Object.freeze([
+  { name: "Domenica", short: "Dom", ranges: [] },
+  { name: "Lunedì", short: "Lun", ranges: [[480, 720], [840, 1080]] },
+  { name: "Martedì", short: "Mar", ranges: [[480, 720], [840, 1080]] },
+  { name: "Mercoledì", short: "Mer", ranges: [[480, 720], [840, 1080]] },
+  { name: "Giovedì", short: "Gio", ranges: [[480, 720], [840, 1080]] },
+  { name: "Venerdì", short: "Ven", ranges: [[480, 720], [840, 1080]] },
+  { name: "Sabato", short: "Sab", ranges: [[480, 720]] },
+]);
+
+/* Chiusure straordinarie (ferie, festivi): lo stato "Aperto ora" ne tiene conto.
+   Formato: { da: "AAAA-MM-GG", a: "AAAA-MM-GG", motivo: "ferie estive" }  (se è un solo giorno basta "da"). */
+const CHIUSURE = [
 ];

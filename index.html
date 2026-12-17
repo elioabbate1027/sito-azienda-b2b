@@ -13,9 +13,20 @@
 <meta property="og:title" content="Officine Meccaniche Rossi | Sito Demo Industria B2B">
 <meta property="og:description" content="Template statico open source per aziende industriali, manifatturiere e fornitori B2B: reparti produttivi, specifiche tecniche, certificazioni e richiesta preventivi.">
 <meta property="og:url" content="https://elioabbate1027.github.io/sito-azienda-b2b/">
-<meta name="twitter:card" content="summary">
+<!-- Immagine di anteprima per le condivisioni (WhatsApp, LinkedIn, Facebook) -->
+<meta property="og:image" content="https://elioabbate1027.github.io/sito-azienda-b2b/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Officine Meccaniche Rossi, lavorazioni meccaniche di precisione">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Dati strutturati per Google: aggiorna questi valori insieme a dati.js -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Officine Meccaniche Rossi","legalName":"Officine Meccaniche Rossi S.r.l.","url":"https://elioabbate1027.github.io/sito-azienda-b2b/","telephone":"+39 0521 000 000","email":"preventivi@esempio-industria.it","vatID":"IT00000000000","address":{"@type":"PostalAddress","streetAddress":"Via dell'Industria 24","postalCode":"43122","addressLocality":"Parma","addressRegion":"PR","addressCountry":"IT"},"areaServed":{"@type":"Country","name":"Italia"},"knowsAbout":["Tornitura e fresatura CNC","Carpenteria metallica","Assemblaggio"],"sameAs":["https://www.linkedin.com/"]}
+</script>
 <meta name="theme-color" content="#14284b">
 <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="font/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stile.css">
 </head>
@@ -35,6 +46,7 @@
     <a href="#azienda">Azienda</a>
     <a href="#lavorazioni">Lavorazioni</a>
     <a href="#qualita">Settori e Qualità</a>
+    <a href="#orari">Orari</a>
     <a href="#contatti">Contatti</a>
   </nav>
   <a class="header-cta" href="#contatti">Richiedi preventivo</a>
@@ -48,6 +60,7 @@
     <a href="#azienda">Azienda</a>
     <a href="#lavorazioni">Lavorazioni</a>
     <a href="#qualita">Settori e Qualità</a>
+    <a href="#orari">Orari</a>
     <a href="#contatti">Contatti</a>
   </nav>
   <div class="menu__foot">
@@ -103,6 +116,18 @@
     </div>
   </section>
 
+  <section class="orari-section" id="orari" aria-labelledby="orari-title">
+    <div class="wrap">
+      <div class="orari-section__head">
+        <h2 class="section-title" id="orari-title">Orari di <em>apertura</em></h2>
+        <p class="stato" data-stato aria-live="polite"></p>
+      </div>
+      <table class="orari" aria-label="Orari di apertura">
+        <tbody data-orari></tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="section" id="contatti" aria-labelledby="contatti-title">
     <div class="wrap">
       <div class="contact-box">
@@ -116,6 +141,8 @@
           <a class="btn btn--light" href="mailto:preventivi@esempio-industria.it?subject=Richiesta%20preventivo">Scrivici: preventivi@esempio-industria.it</a>
           <a class="btn btn--outline" href="tel:+390521000000">Ufficio commerciale: +39 0521 000 000</a>
           <a class="btn btn--outline" href="https://www.linkedin.com/" target="_blank" rel="noopener">Profilo LinkedIn aziendale</a>
+          <a class="btn btn--outline" href="#" data-whatsapp hidden>Scrivici su WhatsApp</a>
+          <button class="btn btn--outline" type="button" data-condividi>Condividi la pagina</button>
         </div>
       </div>
     </div>
@@ -157,6 +184,7 @@
 <script src="tema-demo.js"></script>
 <script src="accessibilita.js"></script>
 <script src="app.js"></script>
+<script src="orari.js"></script>
 <script src="compila.js"></script>
 </body>
 </html>

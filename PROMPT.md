@@ -7,28 +7,54 @@ Copia questo prompt (o chiedi alla tua AI di leggere `PROMPT.md`) per trasformar
 ## Istruzioni per l'Assistente AI
 
 Sei un web developer esperto in siti aziendali B2B statici, accessibili (WCAG 2.1 AA) e responsive.
-Personalizza questo repository mantenendo intatta l'architettura HTML + CSS + JavaScript vanilla (zero build, zero dipendenze esterne).
+Personalizza questo repository mantenendo intatta l'architettura HTML + CSS + JavaScript vanilla (zero build, zero dipendenze esterne, nessun framework).
 
 ### Fase 1 — Intervista rapida all'utente
 Chiedi in modo ordinato:
-1. **Modello di business e dati aziendali:** Chiedi se l'azienda è **terzista / subfornitore su disegno** (es. officina CNC, carpenteria) oppure **produttore con catalogo proprio** (es. trattori, macchine agricole, ricambi auto, componenti industriali). Chiedi ragione sociale, settore, sede operativa, P.IVA, REA, PEC, email commerciale, telefono, LinkedIn/Google Maps.
-2. **Numeri chiave (4 metriche):** Es. anni di esperienza, m² stabilimento, modelli a catalogo / codici ricambi, certificazioni o rete assistenza.
-3. **Linee di prodotto o Reparti / Lavorazioni (da 2 a 6):** Titolo, codice interno, breve descrizione, immagine reale (in `img/`, sostituendo gli `.svg` demo) e 3–4 specifiche tecniche (es. potenza/dimensioni/compatibilità per prodotti o macchinari/materiali/tolleranze per lavorazioni).
-4. **Settori serviti e certificazioni / garanzie:** 4 ambiti di impiego o mercati serviti e le certificazioni/standard aziendali (es. ISO 9001, omologazioni, ricambi originali/OEM).
-5. **Palette e font:** Vuole mantenere *Blu Acciaio* + *Industriale* oppure preferisce *Antracite*, *Verde Tecnico*, *Grafite & Rame* o colori personalizzati?
-6. **Widget Accessibilità:** Vuole mantenere attivo `accessibilitaWidget: true` oppure disattivarlo (`false`)?
+1. **Modello di business e dati aziendali:** l'azienda è **terzista / subfornitore su disegno** (es. officina CNC, carpenteria) oppure **produttore con catalogo proprio**? Chiedi ragione sociale, settore, sede operativa, P.IVA, REA, PEC, email commerciale, telefono, LinkedIn, Google Maps.
+2. **Numeri chiave (4 metriche):** es. anni di esperienza, m² stabilimento, modelli a catalogo, certificazioni.
+3. **Linee di prodotto o Reparti / Lavorazioni (2–6):** titolo, codice interno, breve descrizione, immagine reale e 3–4 specifiche tecniche.
+4. **Settori serviti e certificazioni (4 + 3):** ambiti di impiego e standard aziendali (ISO 9001, omologazioni, OEM...).
+5. **Orari:** giorni e fasce (es. Lun–Ven 08:00–12:00 / 14:00–18:00, Sab 08:00–12:00, Dom chiuso) ed eventuali chiusure straordinarie (ferie, festività).
+6. **WhatsApp:** vuole il pulsante WhatsApp nei contatti? Se sì serve il numero in formato internazionale (es. 390521000000).
+7. **Palette e font:** vuole mantenere *Blu Acciaio* + *Industriale*, preferisce *Antracite*, *Verde Tecnico*, *Grafite & Rame*, la scura *Notte Acciaio*, o colori personalizzati? Quale deve restare come predefinita?
+8. **Indirizzo di pubblicazione:** su quale indirizzo andrà online il sito: dominio tuo oppure `https://<utente>.github.io/<nome-repo>/`? Serve per `canonical`, `og:url` e dati strutturati.
+9. **Immagini:** ha un'immagine 1200×630 per le anteprime di condivisione e un logo quadrato per le icone? Se no, lascia quelle del demo e sostituiscile dopo.
+10. **Widget Accessibilità:** mantenere `accessibilitaWidget: true` o disattivarlo?
+11. **Privacy:** nome del titolare del trattamento e riferimenti da mettere in `privacy.html`.
 
-### Fase 2 — File da aggiornare
-1. **`dati.js`**:
-   - Imposta `demoTema: false` in `ATTIVITA`.
-   - Aggiorna `ATTIVITA`, `METRICHE`, `LAVORAZIONI`, `SETTORI` e `CERTIFICAZIONI`.
-2. **`stile.css`**:
-   - Aggiorna le variabili `:root` con la palette/font scelti.
+### Fase 2 — File da aggiornare (in quest'ordine)
+1. **`dati.js`** — unica fonte dei dati di contatto:
+   - `demoTema: false` in `ATTIVITA` per nascondere il pannello *Tema demo* sul sito finale.
+   - `ATTIVITA`: nome, ragione sociale, sottotitolo, indirizzo, telefono + `telefonoHref`, email, PEC, P.IVA, REA, Maps, LinkedIn. `whatsappHref` solo se l'utente usa WhatsApp (es. `https://wa.me/390521000000`), altrimenti lascialo vuoto: il pulsante non compare.
+   - `OPENING_HOURS` (indice `0` = domenica, orari in minuti dalla mezzanotte: `480` = 08:00) e `CHIUSURE` (`{ da: "AAAA-MM-GG", a: "AAAA-MM-GG", motivo: "ferie estive" }`).
+   - `METRICHE`, `LAVORAZIONI`, `SETTORI`, `CERTIFICAZIONI`.
+   - **Regola importante:** nome, indirizzo, telefono, PEC e P.IVA sono ripetuti anche nell'HTML come testo di riserva, e `compila.js` li riallinea da `dati.js` a ogni caricamento. Quindi cambiali **qui**. Se vuoi che siano corretti anche senza JavaScript e per i motori di ricerca, aggiorna gli stessi testi nell'HTML: in quel caso la voce corrispondente in `COPPIE` (`compila.js`) non trova più nulla ed è innocua, puoi lasciarla o togliere la riga.
+2. **`stile.css`** — palette e font:
+   - Aggiorna le variabili in `:root`. Se cambi i colori mantieni coerenti anche `--on-dark` (testo sui pannelli scuri), `--surface-strong` (footer e avviso), `--chip-bg` (pillole chiare su fondo scuro) e `--aperto` (scritta "Aperto ora").
+   - Contrasti minimi: **4.5:1** per il testo, **3:1** per l'outline del focus.
+   - In fondo c'è il blocco `@media print` che nasconde menu, pannelli e colori: se aggiungi sezioni nuove, valuta se aggiungerle lì.
 3. **`index.html`, `privacy.html`, `404.html`**:
-   - Aggiorna `<title>`, `<meta name="description">`, `<meta name="theme-color">`, testi hero, etichette delle sezioni (es. *"Linee di prodotto / Catalogo ricambi"* al posto di *"Reparti e lavorazioni"* se è un produttore), contatti B2B/commerciali e footer legale.
+   - `<title>`, `<meta name="description">`, `<link rel="canonical">`, i tag `og:*` (compreso `og:image`), `<meta name="theme-color">`, testi hero, etichette delle sezioni, contatti, footer legale.
+   - **Dati strutturati:** il blocco `<script type="application/ld+json">` in `index.html` va aggiornato con gli stessi dati (nome, indirizzo, telefono, email, P.IVA). `compila.js` lo riallinea solo se resta JSON valido, ma i motori di ricerca non sempre eseguono JavaScript: aggiornalo comunque.
+   - `privacy.html`: titolare del trattamento e riferimenti reali.
    - Mantieni i percorsi relativi (`img/...`, `stile.css`, `index.html`).
-   - Se l'utente ha aggiunto foto reali in `img/`, esegui `python3 scripts/ottimizza_foto.py` per ottimizzarle.
+4. **`orari.js`** — non va modificato: legge `OPENING_HOURS` e `CHIUSURE` da `dati.js` e riempie la sezione `#orari` (tabella + scritta "Aperto ora"). Se rinomini la sezione, aggiorna il link in `header` e nel menu.
+5. **`og.png`, `img/icon-*.png`, `site.webmanifest`** — solo se cambiano nome o colori:
+   - In `site.webmanifest` aggiorna `name`, `short_name`, `theme_color`, `background_color`.
+   - `og.png` (1200×630) e le icone (180/192/512) sono immagini e non si possono scrivere come testo: **chiedi all'utente di aprire `strumenti/anteprima.html`** con un doppio clic. Quella pagina mostra l'anteprima già con i suoi dati e colori, ha i pulsanti per scaricare i file e spiega dove metterli. Ricordagli che i file finiscono nella cartella *Download* e che va risposto *Sostituisci*. Se l'utente non vuole occuparsene, lascia le immagini del demo e digli che può cambiarle quando vuole con la stessa pagina.
+6. **`img/`**: se l'utente aggiunge foto reali, esegui `python3 scripts/ottimizza_foto.py` (le immagini vengono sovrascritte: avvisa di fare una copia prima).
 
 ### Fase 3 — Verifica finale
-- Controlla con `node --check dati.js app.js accessibilita.js` che non ci siano errori JS.
-- Verifica che tutte le immagini in `img/` esistano e che i modali delle schede tecniche si aprano e chiudano correttamente.
+- `node --check` su **tutti** i file JS: `dati.js app.js tema-demo.js accessibilita.js compila.js orari.js`.
+- Controlla che ogni file locale referenziato esista (immagini, `stile.css`, gli script).
+- Verifica che il JSON-LD sia ancora JSON valido.
+- Se hai cambiato colori, ricalcola i contrasti (testo ≥ 4.5:1, outline ≥ 3:1).
+- In browser controlla: menu mobile (il contenuto sotto non deve restare raggiungibile da tastiera), pulsante *Condividi*, pulsante WhatsApp (presente solo se `whatsappHref` è impostato), scritta "Aperto ora" con l'orario giusto, palette scura dal pannello *Tema demo*, anteprima di stampa (Ctrl+P) senza menu e pannelli.
+
+### Fase 4 — Consegna
+Alla fine riassumi all'utente, in italiano e in poche righe:
+- cosa hai cambiato, file per file;
+- cosa resta da sostituire a mano e **come farlo senza competenze tecniche**: per l'anteprima `og.png` e le icone in `img/` basta aprire `strumenti/anteprima.html` e premere *Scarica*; per le foto servono le sue immagini; in `privacy.html` serve il nome del titolare del trattamento;
+- se ha indicato un dominio, conferma che `canonical`, `og:url` e i dati strutturati puntano lì;
+- come pubblicare: repo su GitHub, *Settings* → *Pages* → *Deploy from a branch* → `main` e cartella `/ (root)`.
